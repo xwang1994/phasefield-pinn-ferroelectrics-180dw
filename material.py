@@ -4,12 +4,10 @@ import numpy as np
 
 
 def BTO_MD():
-    # ===== 基本极化尺度 =====
     P0_unit = 0.18  # C/m^2
     P_scale = 0.18  # C/m^2
     P0 = P0_unit / P_scale
 
-    # ===== DW width =====
     l_180dw_unit = 0.442E-9
     l_90dw_unit  = 3.16E-9
     l_scale = 0.4E-9
@@ -18,7 +16,6 @@ def BTO_MD():
 
     eps0   = 0.781/100.
 
-    # ===== piezoelectric coefficients =====
     e33_unit = 4.47
     e31_unit = 0.33
     e15_unit = 15.7
@@ -28,7 +25,6 @@ def BTO_MD():
     e31 = e31_unit / e_scale
     e15 = e15_unit / e_scale
 
-    # ===== DW energy =====
     gamma_ref = 4.8E-3
     gamma_180dw_unit = gamma_ref
     gamma_90dw_unit  = 4.0E-3
@@ -38,7 +34,6 @@ def BTO_MD():
     gamma_180dw = gamma_180dw_unit / gamma_scale
     gamma_90dw  = gamma_90dw_unit  / gamma_scale
 
-    # ===== elastic constant =====
     C11_unit = 173E9
     C12_unit = 103E9
     C44_unit = 45E9
@@ -47,7 +42,6 @@ def BTO_MD():
     C12 = C12_unit / G_scale
     C44 = C44_unit / G_scale
 
-    # ===== Dielectric constant =====
     Xi_a = 871.0
     Xi_c = 112.0
     K0 = 8.854E-12
@@ -68,7 +62,6 @@ def BTO_MD():
         [0.0, 0.0, Kc]
     ], dtype=tf.float64)
 
-    # ===== C =====
     C_3D = np.zeros((3, 3, 3, 3), dtype=np.float64)
 
     for i in range(3):
