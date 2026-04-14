@@ -690,7 +690,6 @@ def save_csv_1D(model, filename, input_min, input_max, y0=8.5, z0=8.5, nx=200, s
     else:
         fetched = model.predict_all(r_line)
 
-    # 完全统一索引
     Pz = np.array(fetched[2]).reshape(-1)
     H_elas = np.array(fetched[3]).reshape(-1)
     H_grad = np.array(fetched[4]).reshape(-1)
