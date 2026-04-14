@@ -90,7 +90,6 @@ class ResNetPINN(tf.Module):
         return x * tf.sigmoid(x)
 
     def residual_net(self, X, weights, biases, input_min=None, input_max=None):
-        # 输入归一化
         if self.normalize_input and (input_min is not None and input_max is not None):
             X = 2.0 * (X - input_min) / (input_max - input_min) - 1.0
 
@@ -204,7 +203,7 @@ def _make_batches(self, batch_size_eqn, batch_size_data):
             continue
 
         # --------------------
-        # (B) supervised batch (stratified wall/bulk if possible)
+        # (B) supervised batch
         # --------------------
         r_data_batch = np.empty((0, self.r_data.shape[1] if self.N_data > 0 else 3))
         Pz_data_batch = np.empty((0, 1))
