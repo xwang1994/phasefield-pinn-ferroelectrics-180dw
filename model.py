@@ -37,7 +37,7 @@ class PhysicsInformedNN:
         self.weights, self.biases = self.initialize_NN(layers)
 
         # ---- Stage5 secondary-field network (Net-S) ----
-        layers_s = [3, 32, 32, 1]  # 先用小网络，足够了
+        layers_s = [3, 32, 32, 32, 32, 1]
         self.weights_s, self.biases_s = self.initialize_NN(layers_s)
         self.nn_vars_s = self.weights_s + self.biases_s
 
@@ -448,7 +448,7 @@ class PhysicsInformedNN:
         self.div_D_res = tf.square(self.div_D_pred)
         self.loss_BL_elec_raw = tf.reduce_mean(self.div_D_res)
 
-        # # effective loss of electrostatic BL for stage 2 (warm-up)
+        # effective loss of electrostatic BL for stage 2 (warm-up)
         self.loss_BL_elec_effective2 = self.w_BL_elec2 * self.loss_BL_elec_raw # used in stage 2
         # --------------------------------------------------------------------------------------------------------------
 
@@ -1010,8 +1010,7 @@ class PhysicsInformedNN:
             self.grads_a4_stage34[0] if len(self.grads_a4_stage34) > 0 else None,
             self.raw_a4
         )
-
-        # （可选但推荐）过滤 None，避免偶发 zip(None, var) 报错
+                          
         def _zip_grads(grads, vars_):
             pairs = []
             for g, v in zip(grads, vars_):
@@ -1023,7 +1022,6 @@ class PhysicsInformedNN:
             return tf.assign(var_, tf.maximum(var_, lower_bound))
 
         # ---- apply gradients ----
-        # ---- apply gradients for Stage3/4 base loss ----
         self.train_op_nn = self.optimizer_nn.apply_gradients(
             _zip_grads(self.grads_nn_stage34, self.nn_vars),
             global_step=self.global_step
@@ -1156,7 +1154,7 @@ class PhysicsInformedNN:
         self.sess = tf.Session(config=config)
         self.sess.run(tf.global_variables_initializer())
         self.sess.run(self.w_data_set_op, feed_dict={self.w_data_set_ph: self.sess.run(self.w_data0)})
-        #tf.summary.FileWriter("logs/", self.sess.graph)
+        tf.summary.FileWriter("logs/", self.sess.graph)
         # ==============================================================================================================
 
     def initialize_NN(self, layers):
@@ -1866,7 +1864,7 @@ def train_MD(nIter_stage1=300,
     output_max = np.concatenate((Pz_max, eps0_max), axis=0)
     output_max[output_max == output_min] += 1e-9
 
-    # Pz_data_norm 仅对监督数据进行归一化, 归一化时使用 output_min 和 output_max 中对应的范围
+    # Pz_data_norm
     Pz_data_norm = 2.0 * (Pz - output_min[0]) / (output_max[0] - output_min[0]) - 1.0
 
     print("Pz_data min/max:", Pz.min(), Pz.max())
