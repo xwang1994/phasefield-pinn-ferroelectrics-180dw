@@ -1,18 +1,6 @@
 import tensorflow as tf
 from .support import fwd_gradients
 
-
-def electric_field(x, y, z, phi):
-
-    Ex = -fwd_gradients(phi, x)
-    Ey = -fwd_gradients(phi, y)
-    Ez = -fwd_gradients(phi, z)
-
-    E = tf.concat([Ex, Ey, Ez], axis=1)  # shape (N, 3)
-
-    return E
-
-
 def electric_displacement(x, y, z, P, E, e_piezo, K, eps_ela):
 
     D1 = tf.einsum('nijk, njk -> ni', e_piezo, eps_ela)
@@ -31,4 +19,3 @@ def electric_displacement(x, y, z, P, E, e_piezo, K, eps_ela):
     div_D = dDx_dx + dDy_dy + dDz_dz
 
     return D, div_D
-
