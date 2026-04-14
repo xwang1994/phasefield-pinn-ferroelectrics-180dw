@@ -2,7 +2,7 @@
 @author: Xuejian Wang
 @Title:
 @Themes: Physics-informed neural network (PINN)
-         Parameters Optimization and Fields Prediction
+         Parameters Identification and Fields Reconstruction
          Phase-field Method
 @Material: Ferroelectrics, BTO
 """
